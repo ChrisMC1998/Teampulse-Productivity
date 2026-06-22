@@ -1676,8 +1676,68 @@ function shedlyLocalIntelligence(query) {
   return `I'm Shedly! 🤖 I can help with:<br>• <b>Who needs help?</b><br>• <b>Top performers</b><br>• <b>Attendance issues</b><br>• <b>Quality report</b>`;
 }
 
+/* ===== DEMO DATA ===== */
+function seedDemoData() {
+  const DEMO = [
+    { name:'Rahul Soni - Alester',          team:'NY Pod',      target:280, completes:261, quality_pct:'92%', att_pct:'97%', com_pct:'94%', promise_pct:'89%', hours:168, contacts:312 },
+    { name:'Mohit Satrawala - Ross',         team:'NY Pod',      target:280, completes:247, quality_pct:'89%', att_pct:'95%', com_pct:'91%', promise_pct:'86%', hours:162, contacts:298 },
+    { name:'Anushree Arora - Emily',         team:'NY Pod',      target:280, completes:235, quality_pct:'91%', att_pct:'93%', com_pct:'88%', promise_pct:'84%', hours:159, contacts:284 },
+    { name:'Gokul Venkatesan - Peter',       team:'NY Pod',      target:280, completes:218, quality_pct:'87%', att_pct:'91%', com_pct:'85%', promise_pct:'80%', hours:155, contacts:267 },
+    { name:'Manish Mishra - Maddy',          team:'NY Pod',      target:280, completes:204, quality_pct:'84%', att_pct:'88%', com_pct:'82%', promise_pct:'77%', hours:152, contacts:251 },
+    { name:'Akshat Gokhru - Leo',            team:'NY Pod',      target:280, completes:196, quality_pct:'82%', att_pct:'86%', com_pct:'79%', promise_pct:'74%', hours:149, contacts:242 },
+    { name:'Bhavani Harikrishnan - Hellen',  team:'ROI',         target:260, completes:249, quality_pct:'94%', att_pct:'98%', com_pct:'95%', promise_pct:'91%', hours:165, contacts:308 },
+    { name:'Amlesh Pandey - Ammo',           team:'ROI',         target:260, completes:238, quality_pct:'90%', att_pct:'94%', com_pct:'92%', promise_pct:'87%', hours:161, contacts:294 },
+    { name:'Shubham Talreja - Shane',        team:'ROI',         target:260, completes:226, quality_pct:'88%', att_pct:'92%', com_pct:'89%', promise_pct:'83%', hours:158, contacts:279 },
+    { name:'Naman Tomar - Nick',             team:'ROI',         target:260, completes:214, quality_pct:'85%', att_pct:'90%', com_pct:'86%', promise_pct:'81%', hours:154, contacts:264 },
+    { name:'Prem Sharma - Roy',              team:'ROI',         target:260, completes:199, quality_pct:'81%', att_pct:'87%', com_pct:'83%', promise_pct:'76%', hours:150, contacts:248 },
+    { name:'Vishakha Puri - Victoria',       team:'ROI',         target:260, completes:182, quality_pct:'76%', att_pct:'83%', com_pct:'79%', promise_pct:'72%', hours:146, contacts:231 },
+    { name:'Preetha A - Jennifer',           team:'ROI',         target:260, completes:168, quality_pct:'72%', att_pct:'79%', com_pct:'74%', promise_pct:'67%', hours:141, contacts:214 },
+    { name:'Yash Mishra - Dave',             team:'MidWest Pod', target:270, completes:258, quality_pct:'93%', att_pct:'96%', com_pct:'93%', promise_pct:'90%', hours:167, contacts:309 },
+    { name:'Himani Tiwari - Daphne',         team:'MidWest Pod', target:270, completes:244, quality_pct:'91%', att_pct:'94%', com_pct:'90%', promise_pct:'87%', hours:163, contacts:295 },
+    { name:'Samridhi Jain - Alice',          team:'MidWest Pod', target:270, completes:231, quality_pct:'88%', att_pct:'92%', com_pct:'87%', promise_pct:'83%', hours:159, contacts:281 },
+    { name:'Vikas Bhati - Flynn',            team:'MidWest Pod', target:270, completes:217, quality_pct:'85%', att_pct:'89%', com_pct:'84%', promise_pct:'79%', hours:155, contacts:266 },
+    { name:'Nishi Modak - Myra',             team:'MidWest Pod', target:270, completes:201, quality_pct:'82%', att_pct:'86%', com_pct:'81%', promise_pct:'75%', hours:151, contacts:250 },
+    { name:'Aditya Yadav - Pat',             team:'MidWest Pod', target:270, completes:188, quality_pct:'78%', att_pct:'82%', com_pct:'77%', promise_pct:'71%', hours:147, contacts:236 },
+    { name:'Victor John - Samson',           team:'NE Pod',      target:255, completes:241, quality_pct:'91%', att_pct:'95%', com_pct:'92%', promise_pct:'88%', hours:164, contacts:300 },
+    { name:'Prince Vachher - Prince',        team:'NE Pod',      target:255, completes:228, quality_pct:'88%', att_pct:'92%', com_pct:'89%', promise_pct:'85%', hours:160, contacts:284 },
+    { name:'Chander Maurya - Mason',         team:'NE Pod',      target:255, completes:213, quality_pct:'85%', att_pct:'89%', com_pct:'86%', promise_pct:'81%', hours:156, contacts:268 },
+    { name:'Shruti Dwivedi - Katie',         team:'NE Pod',      target:255, completes:174, quality_pct:'74%', att_pct:'78%', com_pct:'74%', promise_pct:'68%', hours:143, contacts:221 },
+    { name:'Akash Patil - Smith',            team:'ARS',         target:250, completes:238, quality_pct:'92%', att_pct:'96%', com_pct:'93%', promise_pct:'89%', hours:165, contacts:303 },
+    { name:'Minhal Rizvi - Max',             team:'ARS',         target:250, completes:224, quality_pct:'89%', att_pct:'93%', com_pct:'90%', promise_pct:'85%', hours:161, contacts:287 },
+    { name:'Sriraj R - Damon',              team:'ARS',         target:250, completes:209, quality_pct:'86%', att_pct:'90%', com_pct:'87%', promise_pct:'82%', hours:157, contacts:271 },
+    { name:'Harpreet Kaur - Jenny',          team:'ARS',         target:250, completes:193, quality_pct:'82%', att_pct:'87%', com_pct:'83%', promise_pct:'77%', hours:152, contacts:252 },
+    { name:'Divya Sharma - Hazel',           team:'CS',          target:245, completes:234, quality_pct:'93%', att_pct:'97%', com_pct:'94%', promise_pct:'90%', hours:166, contacts:305 },
+    { name:'Mahak Moryani - Mayra',          team:'CS',          target:245, completes:221, quality_pct:'90%', att_pct:'94%', com_pct:'91%', promise_pct:'86%', hours:162, contacts:290 },
+    { name:'Neha Soni - Natasha',            team:'CS',          target:245, completes:207, quality_pct:'87%', att_pct:'91%', com_pct:'88%', promise_pct:'83%', hours:158, contacts:274 },
+    { name:'Shalini Sharma - Kia',           team:'CS',          target:245, completes:191, quality_pct:'83%', att_pct:'88%', com_pct:'84%', promise_pct:'78%', hours:153, contacts:256 },
+    { name:'Amit Sharma - Rio',              team:'CS',          target:245, completes:172, quality_pct:'76%', att_pct:'81%', com_pct:'77%', promise_pct:'70%', hours:145, contacts:225 },
+    { name:'Shubham Agrawal - David',        team:'FL Pod',      target:265, completes:253, quality_pct:'94%', att_pct:'98%', com_pct:'95%', promise_pct:'91%', hours:168, contacts:315 },
+    { name:'Pawan Kumawat - Zale',           team:'FL Pod',      target:265, completes:239, quality_pct:'91%', att_pct:'95%', com_pct:'92%', promise_pct:'88%', hours:164, contacts:299 },
+    { name:'Anjali Prajapati - Ana',         team:'FL Pod',      target:265, completes:224, quality_pct:'88%', att_pct:'92%', com_pct:'89%', promise_pct:'84%', hours:160, contacts:282 },
+    { name:'Honey Kashyap - Robert',         team:'FL Pod',      target:265, completes:206, quality_pct:'84%', att_pct:'88%', com_pct:'85%', promise_pct:'79%', hours:155, contacts:262 },
+    { name:'Vibish V - Cesar',               team:'Wsky Pod',    target:255, completes:244, quality_pct:'92%', att_pct:'96%', com_pct:'93%', promise_pct:'89%', hours:166, contacts:304 },
+    { name:'Sudharshini Asohan - Sherin',    team:'Wsky Pod',    target:255, completes:230, quality_pct:'89%', att_pct:'93%', com_pct:'90%', promise_pct:'86%', hours:162, contacts:289 },
+    { name:'Sridhar T - Jake',               team:'Wsky Pod',    target:255, completes:215, quality_pct:'86%', att_pct:'90%', com_pct:'87%', promise_pct:'82%', hours:158, contacts:272 },
+    { name:'Nayab Hussain - Ben',            team:'Wsky Pod',    target:255, completes:198, quality_pct:'82%', att_pct:'86%', com_pct:'83%', promise_pct:'77%', hours:153, contacts:253 },
+    { name:'Aashish Vishwakarma - Clay',     team:'Nonlit Pod',  target:260, completes:248, quality_pct:'93%', att_pct:'97%', com_pct:'94%', promise_pct:'90%', hours:167, contacts:308 },
+    { name:'Vijay Banoda - Vance',           team:'Nonlit Pod',  target:260, completes:234, quality_pct:'90%', att_pct:'94%', com_pct:'91%', promise_pct:'87%', hours:163, contacts:293 },
+    { name:'Pratyaksh Pancholi - Harry',     team:'Nonlit Pod',  target:260, completes:219, quality_pct:'87%', att_pct:'91%', com_pct:'88%', promise_pct:'83%', hours:159, contacts:277 },
+    { name:'Vishal Lalawat - Roy',           team:'Nonlit Pod',  target:260, completes:201, quality_pct:'83%', att_pct:'87%', com_pct:'84%', promise_pct:'78%', hours:154, contacts:257 },
+    { name:'Komal Gupta - Lily',             team:'Nonlit Pod',  target:260, completes:183, quality_pct:'77%', att_pct:'82%', com_pct:'79%', promise_pct:'73%', hours:148, contacts:234 },
+    { name:'P Vimalarasu - Matthew',         team:'TLC',         target:245, completes:233, quality_pct:'92%', att_pct:'96%', com_pct:'93%', promise_pct:'89%', hours:165, contacts:301 },
+    { name:'Praveen Kumar R - Brando',       team:'TLC',         target:245, completes:219, quality_pct:'88%', att_pct:'92%', com_pct:'89%', promise_pct:'85%', hours:161, contacts:284 },
+    { name:'Subash Devaraj - Aron',          team:'TLC',         target:245, completes:204, quality_pct:'85%', att_pct:'89%', com_pct:'86%', promise_pct:'80%', hours:156, contacts:266 },
+    { name:'Devang Vaidya - Derek',          team:'Lost Item',   target:240, completes:228, quality_pct:'91%', att_pct:'95%', com_pct:'92%', promise_pct:'87%', hours:164, contacts:296 },
+    { name:'Kathit Gehlot - Rafa',           team:'Lost Item',   target:240, completes:212, quality_pct:'87%', att_pct:'91%', com_pct:'88%', promise_pct:'83%', hours:159, contacts:278 },
+  ];
+  DB.rows = DEMO.map((r, i) => ({ ...r, id: i + 1 }));
+  nextId = DB.rows.length + 1;
+  saveDB();
+}
+
 /* ===== INIT ===== */
 document.getElementById('pageDate').textContent = new Date().toLocaleDateString('en-IN', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+if (!DB.rows.length) seedDemoData();
 initFilters();
 applyFilter();
 setInterval(saveDB, 60000);
